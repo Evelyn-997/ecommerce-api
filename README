@@ -1,0 +1,84 @@
+# Ecommerce REST API
+
+API REST para la gestión de una tienda online, desarrollada con Python y FastAPI.
+
+## Tecnologías
+
+- Python
+- FastAPI
+- SQLAlchemy
+- PostgreSQL
+- Alembic
+- Pydantic
+- JWT Authentication
+- Pytest
+
+## Funcionalidades
+
+- [x] Configuración de FastAPI.
+- [x] Conexión con PostgreSQL.
+- [x] Modelado de la base de datos.
+- [x] CRUD de usuarios.
+- [ ] CRUD de productos.
+- [ ] Autenticación mediante JWT.
+- [ ] Gestión de pedidos.
+- [ ] Validación de datos.
+- [ ] Tests automatizados.
+
+## Instalación
+
+1. Clonar el repositorio:
+
+   ```bash
+   git clone URL_DEL_REPOSITORIO
+   ```
+
+2. Entrar en la carpeta:
+
+   ```bash
+   cd ecommerce-api
+   ```
+
+3. Crear un entorno virtual:
+
+   ```bash
+   python -m venv .venv
+   ```
+
+4. Activar el entorno virtual.
+
+   Windows:
+
+   ```bash
+   .venv\Scripts\activate
+   ```
+
+5. Instalar dependencias:
+
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+6. Configurar las variables de entorno utilizando `.env.example` como referencia.
+
+7. Ejecutar las migraciones:
+
+   ```bash
+   python -m alembic upgrade head
+   ```
+
+8. Iniciar el servidor:
+
+   ```bash
+   python -m uvicorn app.main:app --reload
+   ```
+
+## Documentación
+
+Una vez iniciado el servidor, acceder a:
+
+`http://127.0.0.1:8000/docs`
+
+## Estado del proyecto
+
+Proyecto en desarrollo. Se irán incorporando nuevas funcionalidades progresivamente.

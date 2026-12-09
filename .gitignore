@@ -1,0 +1,29 @@
+
+# Variables de entorno
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Entornos virtuales
+venv/
+.venv/
+env/
+
+# IDE
+.idea/
+.vscode/
+
+# Tests y cobertura
+.pytest_cache/
+.coverage
+htmlcov/
+test_connection.py
+Readme_copy
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+
