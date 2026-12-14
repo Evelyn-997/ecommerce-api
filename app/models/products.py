@@ -1,6 +1,7 @@
 from datetime import datetime
+from decimal import Decimal
 
-from sqlalchemy import Float, String, Integer, DateTime, func
+from sqlalchemy import Numeric, String, Integer, DateTime, func,Text 
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.database import Base
@@ -22,18 +23,19 @@ class Product(Base):
     )
 
     description: Mapped[str] = mapped_column(
-        String(255),    
+        Text,    
         nullable=True
     )
 
-    price: Mapped[float] = mapped_column(
-        Float(10, 2),
+    price: Mapped[Decimal] = mapped_column(
+        Numeric(10, 2),
         nullable=False
     )
 
     stock: Mapped[int] = mapped_column(
         Integer,
-        nullable=False
+        nullable=False,
+        default=0
     )
 
     created_at: Mapped[datetime] = mapped_column(

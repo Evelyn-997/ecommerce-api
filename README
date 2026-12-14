@@ -29,49 +29,42 @@ API REST para la gestión de una tienda online, desarrollada con Python y FastAP
 
 1. Clonar el repositorio:
 
-   ```bash
    git clone URL_DEL_REPOSITORIO
-   ```
+
 
 2. Entrar en la carpeta:
 
-   ```bash
    cd ecommerce-api
-   ```
+
 
 3. Crear un entorno virtual:
 
-   ```bash
    python -m venv .venv
-   ```
+ 
 
 4. Activar el entorno virtual.
 
    Windows:
 
-   ```bash
    .venv\Scripts\activate
-   ```
+
 
 5. Instalar dependencias:
 
-   ```bash
    pip install -r requirements.txt
-   ```
+
 
 6. Configurar las variables de entorno utilizando `.env.example` como referencia.
 
 7. Ejecutar las migraciones:
 
-   ```bash
    python -m alembic upgrade head
-   ```
+
 
 8. Iniciar el servidor:
 
-   ```bash
    python -m uvicorn app.main:app --reload
-   ```
+
 
 ## Documentación
 
