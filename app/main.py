@@ -2,7 +2,7 @@ from fastapi import FastAPI
 
 from app.database import Base, engine
 #from app.models.user import User, Product, Order, OrderItem
-from app.routers import users, products 
+from app.routers import users, products, order 
 
 #Base.metadata.create_all(bind=engine)
 
@@ -14,6 +14,7 @@ app = FastAPI(
 
 app.include_router(users.router)
 app.include_router(products.router)
+app.include_router(order.router)
 
 @app.get("/")
 def home():

@@ -1,5 +1,6 @@
-from sqlalchemy import Float, ForeignKey, String, Integer
-from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy import ForeignKey, Numeric, Integer
+from decimal import Decimal
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.database import Base
 
@@ -31,8 +32,12 @@ class OrderItem(Base):
         nullable=False  
     )
 
-    unit_price: Mapped[float] = mapped_column(
-        Float(10, 2),
+    unit_price: Mapped[Decimal] = mapped_column(
+        Numeric(10, 2),
         nullable=False
+    )
+    
+    order: Mapped["Order"] = relationship(
+    back_populates="items"
     )
 

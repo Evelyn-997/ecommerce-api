@@ -1,6 +1,7 @@
-from sqlalchemy import Float, String, Integer, DateTime, func, ForeignKey
-from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy import Numeric, String, Integer, DateTime, func, ForeignKey
+from sqlalchemy.orm import Mapped, mapped_column,relationship
 from datetime import datetime
+from decimal import Decimal
 
 from app.database import Base
 
@@ -23,11 +24,12 @@ class Order(Base):
 
     status: Mapped[str] = mapped_column(
         String(20),   
-        nullable=False
+        nullable=False,
+        default="Pending"
     )
 
-    total: Mapped[float] = mapped_column(
-        Float(10, 2), 
+    total: Mapped[Decimal] = mapped_column(
+        Numeric(10, 2),
         nullable=False
     )
 
@@ -37,4 +39,8 @@ class Order(Base):
         nullable=False
     )
 
+    items: Mapped[list["OrderItem"]] = relationship(
+    back_populates="order",
+    cascade="all, delete-orphan"
+    )
     
