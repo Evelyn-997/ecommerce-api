@@ -14,7 +14,6 @@ class OrderItemCreate(BaseModel):
 
 # Datos para crear un pedido
 class OrderCreate(BaseModel):
-    user_id: int = Field(gt=0)
     items: list[OrderItemCreate] = Field(min_length=1)
 
     @model_validator(mode="after")

@@ -12,12 +12,12 @@ from app.schemas.order import OrderCreate, OrderUpdate
 
 
 # CREATE
-def create_order(db: Session, order_data: OrderCreate):
+def create_order(db: Session, order_data: OrderCreate, user_id: int):
 
     try:
         # Comprobar que existe el usuario
         user = db.query(User).filter(
-            User.id == order_data.user_id
+            User.id == user_id
         ).first()
 
         if user is None:
@@ -80,8 +80,11 @@ def create_order(db: Session, order_data: OrderCreate):
 
 
 # READ: obtener todos los pedidos
-def get_orders(db: Session):
-    return db.query(Order).order_by(Order.id).all()
+def get_orders(db: Session, user_id: int | None = None):
+    query = db.query(Order)
+    if user_id is not None:
+        query = query.filter(Order.user_id == user_id)
+    return query.order_by(Order.id).all()
 
 
 # READ: obtener un pedido por ID
@@ -116,6 +119,11 @@ def delete_order(db: Session, order_id: int):
 
     if order is None:
         return None
+
+    if order.status != "PENDING":
+        raise ValueError(
+            "Solo se pueden eliminar pedidos pendientes"
+        )
 
     try:
         # Recuperar el stock de los productos
